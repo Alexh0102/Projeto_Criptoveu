@@ -38,7 +38,7 @@ type UniversalPreviewProps = {
   onDownload?: (event: MouseEvent<HTMLButtonElement>) => void
   onShare?: (event: MouseEvent<HTMLButtonElement>) => void
   onOpenExternal?: (event: MouseEvent<HTMLButtonElement>) => void
-  fullscreenTargetRef?: RefObject<HTMLDivElement>
+  fullscreenTargetRef?: RefObject<HTMLDivElement | null>
   previewUrlRevoked?: boolean
   hasPrevious?: boolean
   hasNext?: boolean
@@ -333,7 +333,7 @@ export default function UniversalPreview({
                 event.stopPropagation()
                 onPrevious()
               }}
-              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-zinc-950/70 text-white shadow-2xl backdrop-blur transition hover:scale-105 hover:bg-zinc-900 active:scale-95 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-zinc-950/70 text-white shadow-2xl backdrop-blur-sm transition hover:scale-105 hover:bg-zinc-900 active:scale-95 focus:outline-none focus:ring-2 focus:ring-cyan-400"
               aria-label={t('files.preview.previousImage')}
               title={t('files.preview.previousImage')}
             >
@@ -349,7 +349,7 @@ export default function UniversalPreview({
                 event.stopPropagation()
                 onNext()
               }}
-              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-zinc-950/70 text-white shadow-2xl backdrop-blur transition hover:scale-105 hover:bg-zinc-900 active:scale-95 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-zinc-950/70 text-white shadow-2xl backdrop-blur-sm transition hover:scale-105 hover:bg-zinc-900 active:scale-95 focus:outline-none focus:ring-2 focus:ring-cyan-400"
               aria-label={t('files.preview.nextImage')}
               title={t('files.preview.nextImage')}
             >

@@ -1323,7 +1323,7 @@ export default function FileCryptoWorkspace() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed inset-x-4 top-4 z-50 mx-auto flex max-w-xl items-start gap-3 rounded-[24px] border border-cyan-300/30 bg-zinc-950/95 p-4 text-sm text-cyan-50 shadow-2xl shadow-black/30 backdrop-blur"
+          className="fixed inset-x-4 top-4 z-50 mx-auto flex max-w-xl items-start gap-3 rounded-[24px] border border-cyan-300/30 bg-zinc-950/95 p-4 text-sm text-cyan-50 shadow-2xl shadow-black/30 backdrop-blur-sm"
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
           <p className="min-w-0 flex-1 leading-6">{exportNotice}</p>

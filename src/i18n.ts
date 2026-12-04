@@ -53,7 +53,7 @@ void i18n
   })
 
 export function translateImmediate(key: string, options?: Record<string, unknown>) {
-  return i18n.t(key, options)
+  return options ? i18n.t(key, options) : i18n.t(key)
 }
 
 export default i18n

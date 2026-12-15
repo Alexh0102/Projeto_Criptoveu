@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core'
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -21,6 +22,7 @@ import ToolPageLayout from '../components/layout/ToolPageLayout'
 import BrandLogo from '../components/ui/BrandLogo'
 import HelpAccordion from '../components/ui/HelpAccordion'
 import { betaResourceDefinitions, toolDefinitions } from '../config/tools'
+import { isNativeApp } from '../lib/platform'
 
 function InstagramIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -172,6 +174,7 @@ const socialLinks = [
 
 export default function HomePage() {
   const { t } = useTranslation()
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
 
   return (
     <ToolPageLayout showToolsDock>
@@ -367,21 +370,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="surface-secondary rounded-[32px] p-4 sm:p-5">
-          <div className="rounded-[26px] border border-emerald-400/25 bg-[linear-gradient(135deg,rgba(16,185,129,0.14),rgba(34,211,238,0.08))] p-5 shadow-[0_18px_48px_rgba(16,185,129,0.08)]">
-            <div>
-              <p className="text-xs uppercase tracking-[0.32em] text-emerald-50">
-                {t('home.support.eyebrow')}
-              </p>
-              <h2 className="mt-2 text-xl font-semibold text-white sm:text-[1.9rem]">
-                {t('home.support.title')}
-              </h2>
-              <p className="mt-2 max-w-3xl text-sm leading-7 text-zinc-300 sm:text-base">
-                {t('home.support.description')}
-              </p>
+        {!nativePlatform ? (
+          <section className="surface-secondary rounded-[32px] p-4 sm:p-5">
+            <div className="rounded-[26px] border border-emerald-400/25 bg-[linear-gradient(135deg,rgba(16,185,129,0.14),rgba(34,211,238,0.08))] p-5 shadow-[0_18px_48px_rgba(16,185,129,0.08)]">
+              <div>
+                <p className="text-xs uppercase tracking-[0.32em] text-emerald-50">
+                  {t('home.support.eyebrow')}
+                </p>
+                <h2 className="mt-2 text-xl font-semibold text-white sm:text-[1.9rem]">
+                  {t('home.support.title')}
+                </h2>
+                <p className="mt-2 max-w-3xl text-sm leading-7 text-zinc-300 sm:text-base">
+                  {t('home.support.description')}
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         <section className="surface-secondary rounded-[32px] p-4 sm:p-5">
           <p className="text-xs uppercase tracking-[0.32em] text-zinc-500">

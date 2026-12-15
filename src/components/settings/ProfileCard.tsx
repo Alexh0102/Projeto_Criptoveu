@@ -1,6 +1,8 @@
+import { Capacitor } from '@capacitor/core'
 import { KeyRound, Lock, ShieldCheck, Sparkles, Terminal, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { isNativeApp } from '../../lib/platform'
 import type { UserPreferences, UserAvatarId } from '../../lib/storage/preferences-storage'
 
 type Props = {
@@ -22,6 +24,7 @@ const avatarOptions: Array<{ id: UserAvatarId; icon: typeof ShieldCheck }> = [
 
 export default function ProfileCard({ profile, isPremium, saved, onChange, onSave, onClear, onActivate }: Props) {
   const { t } = useTranslation()
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
 
   return (
     <section className="surface-primary rounded-[28px] p-5 sm:p-6">
@@ -94,16 +97,18 @@ export default function ProfileCard({ profile, isPremium, saved, onChange, onSav
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold ${isPremium ? 'border-cyan-300/40 bg-cyan-300/10 text-cyan-100' : 'border-white/10 bg-white/[0.035] text-zinc-400'}`}>
-          <ShieldCheck className="h-4 w-4" />
-          {isPremium ? t('settings.profile.lifetime') : t('settings.profile.free')}
-        </span>
-        <button type="button" onClick={onActivate} className="btn-secondary">
-          <KeyRound className="h-4 w-4" />
-          {t('settings.profile.activate')}
-        </button>
-      </div>
+      {!nativePlatform ? (
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold ${isPremium ? 'border-cyan-300/40 bg-cyan-300/10 text-cyan-100' : 'border-white/10 bg-white/[0.035] text-zinc-400'}`}>
+            <ShieldCheck className="h-4 w-4" />
+            {isPremium ? t('settings.profile.lifetime') : t('settings.profile.free')}
+          </span>
+          <button type="button" onClick={onActivate} className="btn-secondary">
+            <KeyRound className="h-4 w-4" />
+            {t('settings.profile.activate')}
+          </button>
+        </div>
+      ) : null}
 
       <div className="mt-5 rounded-[20px] border border-cyan-400/15 bg-cyan-400/[0.05] p-3 text-xs leading-6 text-zinc-400">
         <div className="flex items-start gap-2">

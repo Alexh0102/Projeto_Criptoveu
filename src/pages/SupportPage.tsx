@@ -1,10 +1,12 @@
+import { Capacitor } from '@capacitor/core'
 import { ArrowRight, CheckCircle2, Crown, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 
 import ToolPageLayout from '../components/layout/ToolPageLayout'
 import HelpAccordion from '../components/ui/HelpAccordion'
 import ToolHeroCompact from '../components/ui/ToolHeroCompact'
 import { usePremium } from '../context/premium'
+import { isNativeApp } from '../lib/platform'
 
 const activationEmailPrompt =
   'Insira o e-mail onde você deseja receber a sua Chave de Ativação Vitalícia.'
@@ -47,6 +49,11 @@ const faqItems = [
 
 export default function SupportPage() {
   const { isPremium, tier, requestPremiumAccess, openLicenseActivation } = usePremium()
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
+
+  if (nativePlatform) {
+    return <Navigate to="/" replace />
+  }
 
   function handleSupportClick() {
     requestPremiumAccess({

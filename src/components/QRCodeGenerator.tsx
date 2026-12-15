@@ -1,4 +1,4 @@
-﻿import {
+import {
   AlertCircle,
   CheckCircle2,
   Download,
@@ -24,7 +24,9 @@ import {
   SecretTextPayloadError,
 } from '../lib/secret-text-payload'
 import { useSecretQrCode } from '../hooks/useSecretQrCode'
+import { Capacitor } from '@capacitor/core'
 import { usePremium } from '../context/premium'
+import { isNativeApp } from '../lib/platform'
 import {
   consumeFreeUsage,
   getFreeUsageStatus,
@@ -125,6 +127,7 @@ export default function QRCodeGenerator({
     downloadFileName: 'qr-protegido.png',
   })
   const { isPremium, requestPremiumAccess } = usePremium()
+  const isNativePlatform = Capacitor.isNativePlatform() || isNativeApp()
 
   useEffect(() => {
     if (!qrCodeDataUrl) {
@@ -213,9 +216,11 @@ export default function QRCodeGenerator({
       setGenerateStatus({
         tone: generated ? 'success' : 'error',
         message: generated
-          ? isPremium
-            ? 'QR protegido gerado localmente, sem a senha. Uso ilimitado de apoiador ativo.'
-            : `QR protegido gerado localmente, sem a senha. Restam ${usageStatus?.remaining ?? 0} geração(ões) gratuitas neste ciclo.`
+          ? isNativePlatform
+            ? 'QR protegido gerado localmente, sem a senha.'
+            : isPremium
+              ? 'QR protegido gerado localmente, sem a senha. Uso ilimitado de apoiador ativo.'
+              : `QR protegido gerado localmente, sem a senha. Restam ${usageStatus?.remaining ?? 0} geração(ões) gratuitas neste ciclo.`
           : 'Não foi possível gerar o QR protegido com a mensagem informada.',
       })
     } catch (error) {

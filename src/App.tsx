@@ -1,4 +1,5 @@
-﻿import { useEffect } from 'react'
+import { Capacitor } from '@capacitor/core'
+import { useEffect } from 'react'
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
@@ -6,6 +7,7 @@ import AboutPage from './pages/AboutPage'
 import { PremiumProvider } from './context/premium'
 import { ThemeProvider } from './context/theme'
 import TermsModal from './components/TermsModal'
+import { isNativeApp } from './lib/platform'
 import HomePage from './pages/HomePage'
 import PrivacyPage from './pages/PrivacyPage'
 import SecurityPage from './pages/SecurityPage'
@@ -43,6 +45,8 @@ function LegacyHashRedirect() {
 }
 
 export default function App() {
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
+
   return (
     <ThemeProvider>
       <PremiumProvider>
@@ -58,8 +62,14 @@ export default function App() {
             <Route path="/esteganografia" element={<SteganographyPage />} />
             <Route path="/veu-notes" element={<VeuNotesPage />} />
             <Route path="/configuracoes" element={<SettingsPage />} />
-            <Route path="/apoiar" element={<SupportPage />} />
-            <Route path="/doacao" element={<SupportPage />} />
+            <Route
+              path="/apoiar"
+              element={nativePlatform ? <Navigate to="/" replace /> : <SupportPage />}
+            />
+            <Route
+              path="/doacao"
+              element={nativePlatform ? <Navigate to="/" replace /> : <SupportPage />}
+            />
             <Route path="/privacidade" element={<PrivacyPage />} />
             <Route path="/seguranca" element={<SecurityPage />} />
             <Route path="/detalhes-tecnicos" element={<TechnicalDetailsPage />} />

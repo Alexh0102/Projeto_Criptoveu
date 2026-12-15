@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import { Capacitor } from '@capacitor/core'
 import {
   AlertCircle,
   CheckCircle2,
@@ -25,7 +26,7 @@ import {
   normalizeLicenseKey,
   validateLicenseEmail,
 } from '../lib/premium'
-import { buildApiUrl } from '../lib/platform'
+import { buildApiUrl, isNativeApp } from '../lib/platform'
 
 type PremiumTier = 'premium' | 'admin'
 
@@ -143,8 +144,9 @@ function getVerifyErrorMessage(response: VerifyLicenseResponse) {
 }
 
 export function PremiumProvider({ children }: { children: ReactNode }) {
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
   const [storedLicense, setStoredLicense] = useState<StoredPremiumLicense | null>(() =>
-    safeReadStoredLicense(),
+    nativePlatform ? null : safeReadStoredLicense(),
   )
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [modalMode, setModalMode] = useState<'checkout' | 'activate'>('checkout')
@@ -211,15 +213,19 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
   )
 
   useEffect(() => {
+    if (nativePlatform) {
+      return
+    }
+
     const license = safeReadStoredLicense()
 
     if (license) {
       void verifyStoredLicense(license)
     }
-  }, [verifyStoredLicense])
+  }, [nativePlatform, verifyStoredLicense])
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
+    if (nativePlatform || typeof window === 'undefined') {
       return
     }
 
@@ -238,17 +244,24 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
     setActivationMessage('Confira sua caixa de entrada. O envio pode levar alguns instantes.')
     currentUrl.searchParams.delete('success')
     window.history.replaceState({}, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
-  }, [])
+  }, [nativePlatform])
 
-  const requestPremiumAccess = useCallback((options?: PremiumModalOptions) => {
-    setModalTitle(options?.title ?? DEFAULT_MODAL_TITLE)
-    setModalDescription(options?.description ?? DEFAULT_MODAL_DESCRIPTION)
-    setModalMode(options?.mode ?? 'checkout')
-    setCheckoutError('')
-    setCheckoutMessage('')
-    setActivationError('')
-    setIsModalOpen(true)
-  }, [])
+  const requestPremiumAccess = useCallback(
+    (options?: PremiumModalOptions) => {
+      if (nativePlatform) {
+        return
+      }
+
+      setModalTitle(options?.title ?? DEFAULT_MODAL_TITLE)
+      setModalDescription(options?.description ?? DEFAULT_MODAL_DESCRIPTION)
+      setModalMode(options?.mode ?? 'checkout')
+      setCheckoutError('')
+      setCheckoutMessage('')
+      setActivationError('')
+      setIsModalOpen(true)
+    },
+    [nativePlatform],
+  )
 
   const openLicenseActivation = useCallback(() => {
     requestPremiumAccess({
@@ -349,10 +362,10 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
 
   const contextValue = useMemo<PremiumContextValue>(
     () => ({
-      isPremium: Boolean(storedLicense),
-      tier: storedLicense?.tier ?? null,
-      licenseEmail: storedLicense?.email ?? '',
-      isVerifyingLicense,
+      isPremium: nativePlatform || Boolean(storedLicense),
+      tier: nativePlatform ? null : (storedLicense?.tier ?? null),
+      licenseEmail: nativePlatform ? '' : (storedLicense?.email ?? ''),
+      isVerifyingLicense: nativePlatform ? false : isVerifyingLicense,
       requestPremiumAccess,
       openLicenseActivation,
       clearPremiumLicense,
@@ -360,6 +373,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
     [
       clearPremiumLicense,
       isVerifyingLicense,
+      nativePlatform,
       openLicenseActivation,
       requestPremiumAccess,
       storedLicense,
@@ -370,7 +384,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
     <PremiumContext.Provider value={contextValue}>
       {children}
 
-      {isModalOpen ? (
+      {!nativePlatform && isModalOpen ? (
         <div className="fixed inset-0 z-[70] flex items-center justify-center px-4 py-6" role="dialog" aria-modal="true">
           <button
             type="button"

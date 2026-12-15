@@ -541,7 +541,11 @@
       "closeExpandedAria": "Cerrar vista ampliada",
       "previousImage": "Imagen anterior",
       "nextImage": "Siguiente imagen",
-      "galleryCounter": "Imagen {{current}} de {{total}}"
+      "galleryCounter": "Imagen {{current}} de {{total}}",
+      "exitFullscreen": "Salir de pantalla completa",
+      "zoomIn": "Acercar zoom",
+      "zoomOut": "Alejar zoom",
+      "resetZoom": "Restablecer zoom"
     },
     "workspace": {
       "modes": {

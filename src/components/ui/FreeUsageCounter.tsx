@@ -1,8 +1,10 @@
+import { Capacitor } from '@capacitor/core'
 import { Clock3, Info } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { usePremium } from '../../context/premium'
+import { isNativeApp } from '../../lib/platform'
 import {
   FREE_USAGE_CHANGE_EVENT,
   getFreeUsageStatus,
@@ -24,11 +26,12 @@ function formatCountdown(resetAt: number, now: number) {
 
 export default function FreeUsageCounter({ feature }: Props) {
   const { isPremium } = usePremium()
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
   const [now, setNow] = useState(() => Date.now())
   const [status, setStatus] = useState(() => getFreeUsageStatus(feature))
 
   useEffect(() => {
-    if (isPremium) {
+    if (nativePlatform || isPremium) {
       return
     }
 
@@ -48,7 +51,11 @@ export default function FreeUsageCounter({ feature }: Props) {
       window.removeEventListener(FREE_USAGE_CHANGE_EVENT, syncStatus)
       window.removeEventListener('storage', syncStatus)
     }
-  }, [feature, isPremium])
+  }, [feature, isPremium, nativePlatform])
+
+  if (nativePlatform) {
+    return null
+  }
 
   if (isPremium) {
     return (

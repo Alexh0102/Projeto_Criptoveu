@@ -1,4 +1,4 @@
-﻿import {
+import {
   AlertCircle,
   CheckCircle2,
   Download,
@@ -23,7 +23,9 @@ import {
   encryptSecretTextPayload,
   SecretTextPayloadError,
 } from '../lib/secret-text-payload'
+import { Capacitor } from '@capacitor/core'
 import { usePremium } from '../context/premium'
+import { isNativeApp } from '../lib/platform'
 import {
   consumeFreeUsage,
   getFreeUsageStatus,
@@ -114,6 +116,7 @@ export default function SteganographyPanel({ compact = false }: Props) {
   const hideResultRef = useRef<HTMLDivElement | null>(null)
   const revealResultRef = useRef<HTMLDivElement | null>(null)
   const { isPremium, requestPremiumAccess } = usePremium()
+  const isNativePlatform = Capacitor.isNativePlatform() || isNativeApp()
 
   useEffect(() => {
     return () => {
@@ -246,9 +249,11 @@ export default function SteganographyPanel({ compact = false }: Props) {
       updateSecretImagePreview(secretBlob)
       setHideStatus({
         tone: 'success',
-        message: isPremium
-          ? 'Imagem secreta gerada com sucesso. Uso ilimitado de apoiador ativo.'
-          : `Imagem secreta gerada com sucesso. Restam ${usageStatus?.remaining ?? 0} geração(ões) gratuitas neste ciclo.`,
+        message: isNativePlatform
+          ? 'Imagem secreta gerada com sucesso.'
+          : isPremium
+            ? 'Imagem secreta gerada com sucesso. Uso ilimitado de apoiador ativo.'
+            : `Imagem secreta gerada com sucesso. Restam ${usageStatus?.remaining ?? 0} geração(ões) gratuitas neste ciclo.`,
       })
     } catch (error) {
       setHideStatus({

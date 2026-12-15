@@ -21,6 +21,7 @@ import { Directory, Filesystem } from '@capacitor/filesystem'
 import { FileOpener } from '@capawesome-team/capacitor-file-opener'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ChangeEvent, DragEvent, MouseEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
@@ -38,6 +39,7 @@ import {
   getUniversalPreviewMetadata,
   type PreviewMetadata,
 } from './preview-metadata'
+import { isNativeApp } from '../../lib/platform'
 import { resolvePreviewMimeType } from '../../lib/file-preview'
 import { useInactivity } from '../../hooks/useInactivity'
 import { useStreamingCrypto } from '../../hooks/useStreamingCrypto'
@@ -209,6 +211,7 @@ export default function FileCryptoWorkspace() {
   const isInactive = useInactivity({ disabled: results.length === 0 && !isPreviewOpen })
   const streamingCrypto = useStreamingCrypto()
   const { isPremium, tier } = usePremium()
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
   const opfsAvailable = supportsOpfsCrypto()
   const canUseSecureProcessing =
     window.isSecureContext && typeof window.crypto?.subtle !== 'undefined'
@@ -312,14 +315,18 @@ export default function FileCryptoWorkspace() {
           ? t('files.workspace.quickFacts.anyFile')
           : t('files.workspace.quickFacts.criptoveuFiles'),
     },
-    {
-      label: t('files.workspace.quickFacts.activeTier'),
-      value: isPremium
-        ? tier === 'admin'
-          ? t('files.workspace.plan.admin')
-          : t('files.workspace.plan.supporter')
-        : t('files.workspace.plan.community'),
-    },
+    ...(!nativePlatform
+      ? [
+          {
+            label: t('files.workspace.quickFacts.activeTier'),
+            value: isPremium
+              ? tier === 'admin'
+                ? t('files.workspace.plan.admin')
+                : t('files.workspace.plan.supporter')
+              : t('files.workspace.plan.community'),
+          },
+        ]
+      : []),
     {
       label: t('files.workspace.quickFacts.processing'),
       value: t('files.workspace.quickFacts.blocksOf', {
@@ -2158,56 +2165,59 @@ export default function FileCryptoWorkspace() {
         loading={isProcessing}
       />
 
-      {isPreviewOpen && activePreviewItem && previewUrl && preview.kind !== 'none' ? (
-        <div
-          ref={previewModalRef}
-          className="fixed inset-0 z-[10000] flex min-h-[100dvh] flex-col overflow-y-auto bg-black/95 px-2 backdrop-blur-sm sm:px-4 [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:justify-between [&:fullscreen]:bg-black"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="recovered-file-preview-title"
-          onClick={handlePreviewBackdropClick}
-        >
-          <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-1 flex-col py-2 sm:py-4">
-            <h2 id="recovered-file-preview-title" className="sr-only">
-              {t('files.workspace.preview.expandedAria')}
-            </h2>
-            <UniversalPreview
-              url={previewUrl}
-              blob={previewBlob ?? activePreviewItem.blob}
-              fileName={resultName}
-              expanded
-              isInactive={isInactive}
-              onClose={handleClosePreview}
-              onDownload={handleSaveRecoveredFromPreview}
-              onShare={
-                supportsNativeFileExport()
-                  ? () => {
-                      if (activePreviewItem) {
-                        void handleShareResult(activePreviewItem).catch(handleNativeActionFailure)
-                      }
-                    }
-                  : undefined
-              }
-              onOpenExternal={
-                supportsNativeFileExport()
-                  ? () => {
-                      if (activePreviewItem) {
-                        void handleOpenExternalResult(activePreviewItem).catch(handleNativeActionFailure)
-                      }
-                    }
-                  : undefined
-              }
-              fullscreenTargetRef={previewModalRef}
-              hasPrevious={isImageGallery && currentImageGalleryIndex > 0}
-              hasNext={isImageGallery && currentImageGalleryIndex < imageResults.length - 1}
-              onPrevious={handlePreviousImage}
-              onNext={handleNextImage}
-              galleryIndex={isImageGallery ? currentImageGalleryIndex + 1 : undefined}
-              galleryTotal={isImageGallery ? imageResults.length : undefined}
-            />
-          </div>
-        </div>
-      ) : null}
+      {isPreviewOpen && activePreviewItem && previewUrl && preview.kind !== 'none' && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              ref={previewModalRef}
+              className="fixed inset-0 z-[10000] flex h-screen w-screen flex-col overflow-y-auto bg-black/95 px-2 backdrop-blur-sm sm:px-4"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="recovered-file-preview-title"
+              onClick={handlePreviewBackdropClick}
+            >
+              <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-1 flex-col py-2 sm:py-4">
+                <h2 id="recovered-file-preview-title" className="sr-only">
+                  {t('files.workspace.preview.expandedAria')}
+                </h2>
+                <UniversalPreview
+                  url={previewUrl}
+                  blob={previewBlob ?? activePreviewItem.blob}
+                  fileName={resultName}
+                  expanded
+                  isInactive={isInactive}
+                  onClose={handleClosePreview}
+                  onDownload={handleSaveRecoveredFromPreview}
+                  onShare={
+                    supportsNativeFileExport()
+                      ? () => {
+                          if (activePreviewItem) {
+                            void handleShareResult(activePreviewItem).catch(handleNativeActionFailure)
+                          }
+                        }
+                      : undefined
+                  }
+                  onOpenExternal={
+                    supportsNativeFileExport()
+                      ? () => {
+                          if (activePreviewItem) {
+                            void handleOpenExternalResult(activePreviewItem).catch(handleNativeActionFailure)
+                          }
+                        }
+                      : undefined
+                  }
+                  fullscreenTargetRef={previewModalRef}
+                  hasPrevious={isImageGallery && currentImageGalleryIndex > 0}
+                  hasNext={isImageGallery && currentImageGalleryIndex < imageResults.length - 1}
+                  onPrevious={handlePreviousImage}
+                  onNext={handleNextImage}
+                  galleryIndex={isImageGallery ? currentImageGalleryIndex + 1 : undefined}
+                  galleryTotal={isImageGallery ? imageResults.length : undefined}
+                />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
 
       {isFileLimitDialogOpen ? (
         <div
@@ -2256,16 +2266,18 @@ export default function FileCryptoWorkspace() {
               {t('files.workspace.limitDialog.description', { maxGb: maxSingleGb })}
             </p>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <Link
-                to="/apoiar"
-                onClick={() => setIsFileLimitDialogOpen(false)}
-                className="btn-primary w-full"
-              >
-                <Crown className="h-4 w-4" />
-                {t('files.workspace.limitDialog.support')}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+            <div className={`mt-6 grid gap-3 ${nativePlatform ? 'sm:grid-cols-1' : 'sm:grid-cols-2'}`}>
+              {!nativePlatform ? (
+                <Link
+                  to="/apoiar"
+                  onClick={() => setIsFileLimitDialogOpen(false)}
+                  className="btn-primary w-full"
+                >
+                  <Crown className="h-4 w-4" />
+                  {t('files.workspace.limitDialog.support')}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              ) : null}
               <button
                 type="button"
                 onClick={() => setIsFileLimitDialogOpen(false)}

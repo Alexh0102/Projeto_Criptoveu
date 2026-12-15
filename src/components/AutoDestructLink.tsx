@@ -1,4 +1,4 @@
-﻿import {
+import {
   AlertCircle,
   CheckCircle2,
   Copy,
@@ -23,7 +23,9 @@ import {
   incrementAutoDestructViews,
   readAutoDestructPayloadFromInput,
 } from '../lib/auto-destruct-link'
+import { Capacitor } from '@capacitor/core'
 import { usePremium } from '../context/premium'
+import { isNativeApp } from '../lib/platform'
 import { CriptoveuError } from '../lib/criptoveu'
 import {
   consumeFreeUsage,
@@ -202,6 +204,7 @@ export default function AutoDestructLink({
   const [isDecrypting, setIsDecrypting] = useState(false)
   const generateResultRef = useRef<HTMLDivElement | null>(null)
   const { isPremium, requestPremiumAccess } = usePremium()
+  const isNativePlatform = Capacitor.isNativePlatform() || isNativeApp()
 
   const selectedExpiration = useMemo(
     () => EXPIRATION_OPTIONS.find((option) => option.value === expiresIn) ?? EXPIRATION_OPTIONS[0],
@@ -315,9 +318,11 @@ export default function AutoDestructLink({
       setGeneratedLink(link)
       setGenerateStatus({
         tone: 'success',
-        message: isPremium
-          ? 'Link protegido gerado localmente, sem a senha. Uso ilimitado de apoiador ativo.'
-          : `Link protegido gerado localmente, sem a senha. Restam ${usageStatus?.remaining ?? 0} geração(ões) gratuitas neste ciclo.`,
+        message: isNativePlatform
+          ? 'Link protegido gerado localmente, sem a senha.'
+          : isPremium
+            ? 'Link protegido gerado localmente, sem a senha. Uso ilimitado de apoiador ativo.'
+            : `Link protegido gerado localmente, sem a senha. Restam ${usageStatus?.remaining ?? 0} geração(ões) gratuitas neste ciclo.`,
       })
     } catch (error) {
       setGenerateStatus({

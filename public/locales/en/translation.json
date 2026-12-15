@@ -541,7 +541,11 @@
       "closeExpandedAria": "Close expanded view",
       "previousImage": "Previous image",
       "nextImage": "Next image",
-      "galleryCounter": "Image {{current}} of {{total}}"
+      "galleryCounter": "Image {{current}} of {{total}}",
+      "exitFullscreen": "Exit fullscreen",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Reset zoom"
     },
     "workspace": {
       "modes": {

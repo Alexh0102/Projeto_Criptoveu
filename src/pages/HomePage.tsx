@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom'
 
 import ToolPageLayout from '../components/layout/ToolPageLayout'
 import BrandLogo from '../components/ui/BrandLogo'
+import GooglePlayBadge from '../components/ui/GooglePlayBadge'
 import HelpAccordion from '../components/ui/HelpAccordion'
 import { betaResourceDefinitions, toolDefinitions } from '../config/tools'
 import { isNativeApp } from '../lib/platform'
@@ -206,6 +207,12 @@ export default function HomePage() {
               <span className="truncate">{t('home.hero.filesCta')}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
+            {!nativePlatform ? (
+              <GooglePlayBadge
+                variant="hero"
+                className="w-full max-w-full min-[480px]:w-auto"
+              />
+            ) : null}
             <a href="#ferramentas" className="btn-secondary w-full max-w-full min-[480px]:w-auto">
               <span className="truncate">{t('home.hero.toolsCta')}</span>
             </a>

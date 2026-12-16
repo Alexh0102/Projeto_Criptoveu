@@ -8,11 +8,11 @@ CriptoVéu é uma aplicação web pública e open source para proteger arquivos,
 
 O projeto foi construído com foco em privacidade: arquivos, senhas, mensagens e notas são processados no dispositivo do usuário, sem upload de dados sensíveis para servidores da aplicação.
 
-**Site em produção:** https://www.criptoveu.com/
+**Site em produção:** https://criptoveu.com
+
+**Aplicativo Android (Google Play):** [![Disponível no Google Play](https://img.shields.io/badge/Google_Play-Baixar_CriptoV%C3%A9u-10b981?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.criptoveu.app&pcampaignid=web_share) — [Baixar na Google Play](https://play.google.com/store/apps/details?id=com.criptoveu.app&pcampaignid=web_share)
 
 **Repositório:** https://github.com/Alexh0102/Projeto_Criptoveu
-
-**Aplicativo Android:** [Baixar o APK mais recente](https://github.com/Alexh0102/Projeto_Criptoveu/releases/latest/download/CriptoVeu.apk)
 
 > Aviso importante: o CriptoVéu não deve ser interpretado como uma solução “100% segura” ou como substituto para auditoria criptográfica formal. A segurança final depende da senha escolhida, do dispositivo, do navegador, da integridade do código JavaScript entregue ao usuário e do ambiente de execução.
 
@@ -36,7 +36,7 @@ Principais recursos:
 - Esteganografia para esconder mensagens protegidas dentro de imagens.
 - VéuNotes, um cofre portátil de várias notas criptografadas.
 - Diagnóstico local do navegador para avaliar HTTPS, Web Crypto, WebAssembly, Workers e perfis Argon2id.
-- PWA com service worker para cache controlado do shell da aplicação.
+- Aplicativo oficial Android construído com Capacitor (100% gratuito e offline).
 
 ---
 

@@ -8,11 +8,11 @@ Public and open-source 100% client-side web application to protect files, messag
 
 CriptoVéu was built with privacy in mind: files, passwords, messages, and notes are processed on the user's device, without uploading sensitive data to the application's servers.
 
-**Production site:** https://www.criptoveu.com/
+**Web App:** https://criptoveu.com
+
+**Android App (Google Play):** [![Get it on Google Play](https://img.shields.io/badge/Google_Play-Download_CriptoV%C3%A9u-10b981?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.criptoveu.app&pcampaignid=web_share) — [Download on Google Play](https://play.google.com/store/apps/details?id=com.criptoveu.app&pcampaignid=web_share)
 
 **Repository:** https://github.com/Alexh0102/Projeto_Criptoveu
-
-**Android app:** [Download the latest APK](https://github.com/Alexh0102/Projeto_Criptoveu/releases/latest/download/CriptoVeu.apk)
 
 > Important notice: CriptoVéu must not be considered a “100% secure” solution or a substitute for a formal cryptographic audit. Final security depends on the selected password, device, browser, integrity of the JavaScript delivered to the user, and execution environment.
 
@@ -36,7 +36,7 @@ Main features:
 - Steganography for hiding protected messages inside images.
 - VéuNotes, a portable vault for multiple encrypted notes.
 - Local browser diagnostics for HTTPS, Web Crypto, WebAssembly, Workers, and Argon2id memory profiles.
-- PWA support with a service worker for controlled application-shell caching.
+- Official Android app built with Capacitor (100% free and offline).
 
 ---
 
@@ -78,7 +78,6 @@ Additional technologies:
 - `lucide-react` for icons.
 - `qrcode` for QR code generation.
 - `jsqr` for reading QR codes from images.
-- Service Worker and Web App Manifest for the PWA experience.
 - ESLint with React Hooks, React Refresh, and TypeScript rules.
 
 ---
@@ -556,10 +555,6 @@ src/
   hooks/               Processing, QR, and inactivity hooks
   lib/                 Cryptography, payloads, steganography, and storage
   pages/               Main pages and routes
-
-public/
-  service-worker.js    PWA service worker
-  site.webmanifest     Application manifest
 ```
 
 ---

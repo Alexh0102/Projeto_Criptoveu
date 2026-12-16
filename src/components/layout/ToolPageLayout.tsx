@@ -9,7 +9,7 @@ import { betaResourceDefinitions, toolDefinitions } from '../../config/tools'
 import { useTheme } from '../../context/theme'
 import { isNativeApp } from '../../lib/platform'
 import BrandLogo from '../ui/BrandLogo'
-import InstallAppButton from '../ui/InstallAppButton'
+import GooglePlayBadge from '../ui/GooglePlayBadge'
 import LanguageSwitcher from './LanguageSwitcher'
 
 type Props = {
@@ -118,10 +118,6 @@ export default function ToolPageLayout({ children, showToolsDock = false }: Prop
 
               <LanguageSwitcher />
 
-              <div className="cv-header-install min-w-0 shrink-0">
-                <InstallAppButton />
-              </div>
-
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -151,7 +147,10 @@ export default function ToolPageLayout({ children, showToolsDock = false }: Prop
         <main className={`cv-shell-main flex-1 py-4 sm:py-7 ${showToolsDock ? 'pb-32 sm:pb-8' : 'pb-8'} [padding-bottom:max(2rem,env(safe-area-inset-bottom))]`}>{children}</main>
 
         <footer className="mt-auto flex flex-col gap-3 border-t border-white/10 pt-5 text-sm text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>{t('layout.footer.summary')}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p>{t('layout.footer.summary')}</p>
+            {!isNative ? <GooglePlayBadge variant="footer" /> : null}
+          </div>
           <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-zinc-500">
             {t('layout.footer.meta')}
           </p>

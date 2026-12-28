@@ -1,8 +1,14 @@
 import { Capacitor } from '@capacitor/core'
-import { ShieldCheck, Smartphone, Sparkles, X } from 'lucide-react'
+import { Compass, ShieldCheck, Smartphone, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 
+import {
+  hasCompletedTutorial,
+  markTutorialCompleted,
+  useTutorial,
+} from '../context/tutorial'
 import { isNativeApp } from '../lib/platform'
 import { GOOGLE_PLAY_STORE_URL, GooglePlayIcon } from './ui/GooglePlayBadge'
 
@@ -41,6 +47,8 @@ function markAndroidLaunchSeen() {
 }
 
 export default function TermsModal() {
+  const { t } = useTranslation()
+  const { startTutorial } = useTutorial()
   const location = useLocation()
   const isNativePlatform = Capacitor.isNativePlatform() || isNativeApp()
   const [shouldShow, setShouldShow] = useState(() => {
@@ -54,23 +62,61 @@ export default function TermsModal() {
       return true
     }
   })
-  const [showAndroidLaunch, setShowAndroidLaunch] = useState(false)
+  const [showAndroidLaunch, setShowAndroidLaunch] = useState(() => {
+    if (typeof window === 'undefined' || isNativePlatform) {
+      return false
+    }
+
+    try {
+      const termsAccepted = window.localStorage.getItem(TERMS_STORAGE_KEY) === 'true'
+      return termsAccepted && !hasSeenAndroidLaunch()
+    } catch {
+      return false
+    }
+  })
+  const [showTutorialOffer, setShowTutorialOffer] = useState(() => {
+    if (typeof window === 'undefined') {
+      return false
+    }
+
+    try {
+      const termsAccepted = window.localStorage.getItem(TERMS_STORAGE_KEY) === 'true'
+      if (!termsAccepted) {
+        return false
+      }
+      if (!isNativePlatform && !hasSeenAndroidLaunch()) {
+        return false
+      }
+      return !hasCompletedTutorial()
+    } catch {
+      return false
+    }
+  })
 
   useEffect(() => {
-    if (!showAndroidLaunch) {
+    if (!showAndroidLaunch && !showTutorialOffer) {
       return
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
+      if (event.key !== 'Escape') {
+        return
+      }
+      if (showAndroidLaunch) {
         markAndroidLaunchSeen()
         setShowAndroidLaunch(false)
+        if (!hasCompletedTutorial()) {
+          setShowTutorialOffer(true)
+        }
+      } else if (showTutorialOffer) {
+        markTutorialCompleted()
+        setShowTutorialOffer(false)
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [showAndroidLaunch])
+  }, [showAndroidLaunch, showTutorialOffer])
 
   function acceptTerms() {
     try {
@@ -83,12 +129,32 @@ export default function TermsModal() {
 
     if (!isNativePlatform && !hasSeenAndroidLaunch()) {
       setShowAndroidLaunch(true)
+      return
+    }
+
+    if (!hasCompletedTutorial()) {
+      setShowTutorialOffer(true)
     }
   }
 
   function dismissAndroidLaunch() {
     markAndroidLaunchSeen()
     setShowAndroidLaunch(false)
+
+    if (!hasCompletedTutorial()) {
+      setShowTutorialOffer(true)
+    }
+  }
+
+  function handleSkipTutorial() {
+    markTutorialCompleted()
+    setShowTutorialOffer(false)
+  }
+
+  function handleStartTutorial() {
+    markTutorialCompleted()
+    setShowTutorialOffer(false)
+    startTutorial()
   }
 
   if (location.pathname === '/termos' || location.pathname === '/termos-de-uso') {
@@ -226,6 +292,76 @@ export default function TermsModal() {
               className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
             >
               Continuar no navegador
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (showTutorialOffer) {
+    return (
+      <div
+        className="fixed inset-0 z-[9999] flex h-[100dvh] items-center justify-center bg-black/85 px-4 py-6 backdrop-blur-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tutorial-offer-modal-title"
+      >
+        <button
+          type="button"
+          className="absolute inset-0 cursor-default"
+          aria-label={t('tutorial.offer.skip')}
+          onClick={handleSkipTutorial}
+        />
+
+        <div className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-cyan-500/35 bg-[#121212] p-6 shadow-2xl shadow-cyan-950/50">
+          <button
+            type="button"
+            onClick={handleSkipTutorial}
+            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-400 transition hover:border-white/20 hover:bg-white/10 hover:text-white"
+            aria-label={t('common.close')}
+          >
+            <X className="h-4 w-4" />
+          </button>
+
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-200">
+            <Sparkles className="h-3.5 w-3.5" />
+            {t('tutorial.offer.badge')}
+          </div>
+
+          <div className="mt-4 flex items-start gap-3.5">
+            <div className="rounded-2xl border border-cyan-400/25 bg-cyan-500/12 p-3 text-cyan-300">
+              <Compass className="h-6 w-6" />
+            </div>
+
+            <div className="min-w-0 pr-6">
+              <h2
+                id="tutorial-offer-modal-title"
+                className="text-xl font-bold leading-snug text-white"
+              >
+                {t('tutorial.offer.title')}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
+                {t('tutorial.offer.description')}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={handleStartTutorial}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-[0_14px_34px_rgba(16,185,129,0.28)] transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:ring-offset-2 focus:ring-offset-[#121212]"
+            >
+              {t('tutorial.offer.start')}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSkipTutorial}
+              className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+            >
+              {t('tutorial.offer.skip')}
             </button>
           </div>
         </div>

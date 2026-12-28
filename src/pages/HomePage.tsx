@@ -195,7 +195,7 @@ export default function HomePage() {
               {t('home.hero.eyebrow')}
             </p>
             <h1 className="min-w-0 max-w-4xl break-words text-2xl font-bold tracking-tight text-white min-[360px]:text-3xl sm:text-4xl md:text-5xl leading-tight sm:leading-[1.08]">
-              {t('home.hero.title')}
+              {t(nativePlatform ? 'home.hero.titleNative' : 'home.hero.title')}
             </h1>
             <p className="min-w-0 max-w-3xl break-words text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
               {t('home.hero.description')}
@@ -203,7 +203,11 @@ export default function HomePage() {
           </div>
 
           <div className="cv-hero-actions mt-5 flex w-full max-w-full flex-col gap-2.5 min-[480px]:flex-row min-[480px]:flex-wrap sm:mt-6 sm:gap-3">
-            <Link to="/arquivos" className="btn-primary w-full max-w-full min-[480px]:w-auto">
+            <Link
+              to="/arquivos"
+              data-tour="files-cta"
+              className="btn-primary w-full max-w-full min-[480px]:w-auto"
+            >
               <span className="truncate">{t('home.hero.filesCta')}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
@@ -213,7 +217,11 @@ export default function HomePage() {
                 className="w-full max-w-full min-[480px]:w-auto"
               />
             ) : null}
-            <a href="#ferramentas" className="btn-secondary w-full max-w-full min-[480px]:w-auto">
+            <a
+              href="#ferramentas"
+              data-tour="tools-nav"
+              className="btn-secondary w-full max-w-full min-[480px]:w-auto"
+            >
               <span className="truncate">{t('home.hero.toolsCta')}</span>
             </a>
             <a href="#recursos-beta" className="btn-secondary w-full max-w-full min-[480px]:w-auto">
@@ -221,7 +229,12 @@ export default function HomePage() {
             </a>
           </div>
 
-          <p className="mt-3.5 min-w-0 max-w-full break-words text-sm text-zinc-400">{t('home.hero.note')}</p>
+          <p
+            data-tour="zero-knowledge-note"
+            className="mt-3.5 min-w-0 max-w-full break-words text-sm text-zinc-400"
+          >
+            {t('home.hero.note')}
+          </p>
         </section>
 
         <section className="surface-secondary rounded-[32px] p-4 sm:p-5">

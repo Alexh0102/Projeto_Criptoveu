@@ -16,6 +16,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.1",
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.1.6",
@@ -23,6 +24,7 @@
     "@capacitor/share": "^8.0.3",
     "@capawesome-team/capacitor-file-opener": "^8.1.1",
     "@types/qrcode": "^1.5.6",
+    "driver.js": "^1.14.0",
     "hash-wasm": "^4.13.0",
     "i18next": "^27.2.11",
     "i18next-browser-languagedetector": "^8.3.1",

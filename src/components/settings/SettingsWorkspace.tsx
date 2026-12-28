@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Globe2, MoonStar, RotateCcw, SunMedium } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Compass, Globe2, MoonStar, RotateCcw, SunMedium } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { supportedLanguages, type SupportedLanguage } from '../../i18n'
 import { usePremium } from '../../context/premium'
 import { useTheme } from '../../context/theme'
+import { useTutorial } from '../../context/tutorial'
 import { isNativeApp } from '../../lib/platform'
 import {
   clearPreferences,
@@ -25,6 +26,7 @@ type ModalKind = 'reset' | null
 export default function SettingsWorkspace() {
   const { t, i18n } = useTranslation()
   const { theme, toggleTheme } = useTheme()
+  const { startTutorial } = useTutorial()
   const { isPremium, openLicenseActivation } = usePremium()
   const [preferences, setPreferences] = useState<UserPreferences | null>(() =>
     isNativeApp() ? null : getPreferencesSync(),
@@ -189,6 +191,18 @@ export default function SettingsWorkspace() {
               <button type="button" onClick={handleThemeToggle} className="btn-secondary mt-2 w-full justify-center">
                 {theme === 'dark' ? <SunMedium className="h-4 w-4" /> : <MoonStar className="h-4 w-4" />}
                 {theme === 'dark' ? t('settings.preferences.lightTheme') : t('settings.preferences.darkTheme')}
+              </button>
+            </div>
+
+            <div className="md:col-span-2">
+              <span className="text-sm font-medium text-white">{t('settings.system.tutorialLabel')}</span>
+              <button
+                type="button"
+                onClick={startTutorial}
+                className="btn-secondary mt-2 w-full justify-center sm:w-auto"
+              >
+                <Compass className="h-4 w-4" />
+                {t('settings.system.replayTutorial')}
               </button>
             </div>
           </div>

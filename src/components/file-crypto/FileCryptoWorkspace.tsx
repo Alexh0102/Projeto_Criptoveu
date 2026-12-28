@@ -40,6 +40,7 @@ import {
   type PreviewMetadata,
 } from './preview-metadata'
 import { isNativeApp } from '../../lib/platform'
+import { acquireKeepAwake } from '../../lib/keep-awake'
 import { resolvePreviewMimeType } from '../../lib/file-preview'
 import { useInactivity } from '../../hooks/useInactivity'
 import { useStreamingCrypto } from '../../hooks/useStreamingCrypto'
@@ -208,6 +209,14 @@ export default function FileCryptoWorkspace() {
   const resultCleanupRef = useRef<(() => void)[]>([])
   const abortControllerRef = useRef<AbortController | null>(null)
   const resultPanelRef = useRef<HTMLDivElement | null>(null)
+  const releaseKeepAwakeRef = useRef<(() => Promise<void>) | null>(null)
+
+  useEffect(() => {
+    return () => {
+      void releaseKeepAwakeRef.current?.()
+      releaseKeepAwakeRef.current = null
+    }
+  }, [])
   const isInactive = useInactivity({ disabled: results.length === 0 && !isPreviewOpen })
   const streamingCrypto = useStreamingCrypto()
   const { isPremium, tier } = usePremium()
@@ -1048,6 +1057,8 @@ export default function FileCryptoWorkspace() {
     setIsProcessing(true)
     const abortController = new AbortController()
     abortControllerRef.current = abortController
+    const releaseKeepAwake = await acquireKeepAwake()
+    releaseKeepAwakeRef.current = releaseKeepAwake
     setProgress(4)
     setProgressLabel(t('files.workspace.status.preparingSecureEnvironment'))
     setStatus({
@@ -1306,11 +1317,17 @@ export default function FileCryptoWorkspace() {
     } finally {
       abortControllerRef.current = null
       setIsProcessing(false)
+      await releaseKeepAwake()
+      if (releaseKeepAwakeRef.current === releaseKeepAwake) {
+        releaseKeepAwakeRef.current = null
+      }
     }
   }
 
   function handleCancel() {
     abortControllerRef.current?.abort()
+    void releaseKeepAwakeRef.current?.()
+    releaseKeepAwakeRef.current = null
     setIsProcessing(false)
     setProgressLabel(t('files.workspace.status.cancelled'))
     setStatus({ tone: 'info', message: t('files.workspace.status.cancelled') })
@@ -1873,6 +1890,16 @@ export default function FileCryptoWorkspace() {
             />
 
             <p className="mt-3 text-xs uppercase tracking-[0.28em] text-zinc-500">{progressLabel}</p>
+
+            {isProcessing ? (
+              <p className="mt-2 text-xs leading-5 text-cyan-200/80">
+                {t(
+                  Capacitor.isNativePlatform()
+                    ? 'files.workspace.progress.keepOpenNative'
+                    : 'files.workspace.progress.keepOpenWeb',
+                )}
+              </p>
+            ) : null}
 
             <div
               role="status"

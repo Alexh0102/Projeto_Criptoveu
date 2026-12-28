@@ -80,6 +80,11 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
   const pendingLaunchRef = useRef(false)
 
   const launchDriverTour = useCallback(async () => {
+    const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
+    if (!nativePlatform) {
+      return
+    }
+
     const firstTarget = await waitForElement('[data-tour="files-cta"]')
     if (!firstTarget) {
       return
@@ -87,7 +92,6 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
 
     activeDriverRef.current?.destroy()
 
-    const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
     const steps: DriveStep[] = [
       {
         element: '[data-tour="files-cta"]',
@@ -140,6 +144,8 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
       animate: true,
       smoothScroll: true,
       allowClose: true,
+      overlayColor: '#03070d',
+      overlayOpacity: 0.78,
       stagePadding: 8,
       stageRadius: 18,
       popoverClass: 'criptoveu-tour-popover',
@@ -175,6 +181,10 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const startTutorial = useCallback(() => {
+    const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
+    if (!nativePlatform) {
+      return
+    }
     markTutorialCompleted()
     if (location.pathname !== '/') {
       pendingLaunchRef.current = true

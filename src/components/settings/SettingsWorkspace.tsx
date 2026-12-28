@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core'
 import { AlertTriangle, CheckCircle2, Compass, Globe2, MoonStar, RotateCcw, SunMedium } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -27,6 +28,7 @@ export default function SettingsWorkspace() {
   const { t, i18n } = useTranslation()
   const { theme, toggleTheme } = useTheme()
   const { startTutorial } = useTutorial()
+  const nativePlatform = Capacitor.isNativePlatform() || isNativeApp()
   const { isPremium, openLicenseActivation } = usePremium()
   const [preferences, setPreferences] = useState<UserPreferences | null>(() =>
     isNativeApp() ? null : getPreferencesSync(),
@@ -194,17 +196,19 @@ export default function SettingsWorkspace() {
               </button>
             </div>
 
-            <div className="md:col-span-2">
-              <span className="text-sm font-medium text-white">{t('settings.system.tutorialLabel')}</span>
-              <button
-                type="button"
-                onClick={startTutorial}
-                className="btn-secondary mt-2 w-full justify-center sm:w-auto"
-              >
-                <Compass className="h-4 w-4" />
-                {t('settings.system.replayTutorial')}
-              </button>
-            </div>
+            {nativePlatform ? (
+              <div className="md:col-span-2">
+                <span className="text-sm font-medium text-white">{t('settings.system.tutorialLabel')}</span>
+                <button
+                  type="button"
+                  onClick={startTutorial}
+                  className="btn-secondary mt-2 w-full justify-center sm:w-auto"
+                >
+                  <Compass className="h-4 w-4" />
+                  {t('settings.system.replayTutorial')}
+                </button>
+              </div>
+            ) : null}
           </div>
         </section>
 

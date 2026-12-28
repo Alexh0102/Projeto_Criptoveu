@@ -1,9 +1,5 @@
 /* Custom CriptoVéu theme for driver.js spotlight tutorial */
 
-.driver-overlay {
-  background: rgba(3, 7, 13, 0.78) !important;
-}
-
 .driver-active-element {
   border-radius: 18px !important;
 }

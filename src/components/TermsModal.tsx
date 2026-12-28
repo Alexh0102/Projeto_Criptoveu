@@ -75,16 +75,13 @@ export default function TermsModal() {
     }
   })
   const [showTutorialOffer, setShowTutorialOffer] = useState(() => {
-    if (typeof window === 'undefined') {
+    if (typeof window === 'undefined' || !isNativePlatform) {
       return false
     }
 
     try {
       const termsAccepted = window.localStorage.getItem(TERMS_STORAGE_KEY) === 'true'
       if (!termsAccepted) {
-        return false
-      }
-      if (!isNativePlatform && !hasSeenAndroidLaunch()) {
         return false
       }
       return !hasCompletedTutorial()
@@ -105,9 +102,6 @@ export default function TermsModal() {
       if (showAndroidLaunch) {
         markAndroidLaunchSeen()
         setShowAndroidLaunch(false)
-        if (!hasCompletedTutorial()) {
-          setShowTutorialOffer(true)
-        }
       } else if (showTutorialOffer) {
         markTutorialCompleted()
         setShowTutorialOffer(false)
@@ -127,8 +121,10 @@ export default function TermsModal() {
 
     setShouldShow(false)
 
-    if (!isNativePlatform && !hasSeenAndroidLaunch()) {
-      setShowAndroidLaunch(true)
+    if (!isNativePlatform) {
+      if (!hasSeenAndroidLaunch()) {
+        setShowAndroidLaunch(true)
+      }
       return
     }
 
@@ -140,10 +136,6 @@ export default function TermsModal() {
   function dismissAndroidLaunch() {
     markAndroidLaunchSeen()
     setShowAndroidLaunch(false)
-
-    if (!hasCompletedTutorial()) {
-      setShowTutorialOffer(true)
-    }
   }
 
   function handleSkipTutorial() {
@@ -299,7 +291,7 @@ export default function TermsModal() {
     )
   }
 
-  if (showTutorialOffer) {
+  if (isNativePlatform && showTutorialOffer) {
     return (
       <div
         className="fixed inset-0 z-[9999] flex h-[100dvh] items-center justify-center bg-black/85 px-4 py-6 backdrop-blur-md"

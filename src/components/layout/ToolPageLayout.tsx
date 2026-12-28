@@ -95,7 +95,10 @@ export default function ToolPageLayout({ children, showToolsDock = false }: Prop
               <BrandLogo variant="header" showTagline />
             </Link>
 
-            <div className="cv-shell-header-actions flex min-w-0 max-w-full shrink-0 items-center gap-1.5 sm:gap-3">
+            <div
+              data-tour="header-controls"
+              className="cv-shell-header-actions flex min-w-0 max-w-full shrink-0 items-center gap-1.5 sm:gap-3"
+            >
               <button
                 type="button"
                 onClick={() => setActiveDrawer('tools')}

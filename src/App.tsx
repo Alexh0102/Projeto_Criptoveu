@@ -6,6 +6,7 @@ import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-
 import AboutPage from './pages/AboutPage'
 import { PremiumProvider } from './context/premium'
 import { ThemeProvider } from './context/theme'
+import { TutorialProvider } from './context/tutorial'
 import TermsModal from './components/TermsModal'
 import { isNativeApp } from './lib/platform'
 import HomePage from './pages/HomePage'
@@ -50,35 +51,37 @@ export default function App() {
   return (
     <ThemeProvider>
       <PremiumProvider>
-        <TermsModal />
-        <LegacyHashRedirect />
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/arquivos" element={<FilesPage />} />
-            <Route path="/diagnostico-navegador" element={<BrowserDiagnosticsPage />} />
-            <Route path="/qr-secreto" element={<QrSecretPage />} />
-            <Route path="/link-secreto" element={<LinkSecretPage />} />
-            <Route path="/esteganografia" element={<SteganographyPage />} />
-            <Route path="/veu-notes" element={<VeuNotesPage />} />
-            <Route path="/configuracoes" element={<SettingsPage />} />
-            <Route
-              path="/apoiar"
-              element={nativePlatform ? <Navigate to="/" replace /> : <SupportPage />}
-            />
-            <Route
-              path="/doacao"
-              element={nativePlatform ? <Navigate to="/" replace /> : <SupportPage />}
-            />
-            <Route path="/privacidade" element={<PrivacyPage />} />
-            <Route path="/seguranca" element={<SecurityPage />} />
-            <Route path="/detalhes-tecnicos" element={<TechnicalDetailsPage />} />
-            <Route path="/termos" element={<TermsPage />} />
-            <Route path="/termos-de-uso" element={<TermsPage />} />
-            <Route path="/sobre" element={<AboutPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
+        <TutorialProvider>
+          <TermsModal />
+          <LegacyHashRedirect />
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/arquivos" element={<FilesPage />} />
+              <Route path="/diagnostico-navegador" element={<BrowserDiagnosticsPage />} />
+              <Route path="/qr-secreto" element={<QrSecretPage />} />
+              <Route path="/link-secreto" element={<LinkSecretPage />} />
+              <Route path="/esteganografia" element={<SteganographyPage />} />
+              <Route path="/veu-notes" element={<VeuNotesPage />} />
+              <Route path="/configuracoes" element={<SettingsPage />} />
+              <Route
+                path="/apoiar"
+                element={nativePlatform ? <Navigate to="/" replace /> : <SupportPage />}
+              />
+              <Route
+                path="/doacao"
+                element={nativePlatform ? <Navigate to="/" replace /> : <SupportPage />}
+              />
+              <Route path="/privacidade" element={<PrivacyPage />} />
+              <Route path="/seguranca" element={<SecurityPage />} />
+              <Route path="/detalhes-tecnicos" element={<TechnicalDetailsPage />} />
+              <Route path="/termos" element={<TermsPage />} />
+              <Route path="/termos-de-uso" element={<TermsPage />} />
+              <Route path="/sobre" element={<AboutPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </TutorialProvider>
       </PremiumProvider>
     </ThemeProvider>
   )

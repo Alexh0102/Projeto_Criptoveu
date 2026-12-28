@@ -12,11 +12,47 @@
     "preview": "Vista previa",
     "expand": "Ampliar",
     "close": "Cerrar",
+    "cancel": "Cancelar",
+    "advancedOptions": "Opciones avanzadas",
     "file": "Archivo",
     "copied": "Copiado",
     "localBadge": "100% local",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña"
+  },
+  "tutorial": {
+    "offer": {
+      "badge": "Recorrido guiado",
+      "title": "¿Primera vez en CriptoVéu?",
+      "description": "¿Quieres hacer un recorrido rápido de 4 pasos para conocer cómo funciona el cifrado local?",
+      "start": "Iniciar tutorial",
+      "skip": "Omitir"
+    },
+    "controls": {
+      "next": "Siguiente",
+      "prev": "Atrás",
+      "done": "Finalizar"
+    },
+    "steps": {
+      "localEncryption": {
+        "title": "1. Cifrado 100% local",
+        "descriptionWeb": "Tus archivos, mensajes e imágenes se protegen directamente en el navegador: nada se envía a servidores externos.",
+        "descriptionNative": "Tus archivos, mensajes e imágenes se protegen directamente en tu dispositivo: nada se envía a servidores externos."
+      },
+      "passwordRule": {
+        "title": "2. Regla Zero-Knowledge",
+        "description": "Solo tu contraseña puede recuperar los datos. Si la pierdes, no existe recuperación: guárdala en un lugar seguro."
+      },
+      "toolsNav": {
+        "title": "3. Herramientas y Recursos Beta",
+        "description": "Accede rápidamente a archivos cifrados, códigos QR secretos, enlaces protegidos, esteganografía y notas cifradas (VéuNotes)."
+      },
+      "activeProcessing": {
+        "title": "4. Consejo durante el procesamiento",
+        "descriptionWeb": "Con archivos grandes, mantén esta pestaña abierta hasta finalizar. Puedes volver a ver este recorrido en Configuración.",
+        "descriptionNative": "Con archivos grandes, mantén la aplicación abierta hasta finalizar. Puedes volver a ver este recorrido en Configuración."
+      }
+    }
   },
   "passwordSecurity": {
     "strength": {
@@ -165,7 +201,9 @@
       "eyebrow": "Preferencias del sistema",
       "title": "Idioma y apariencia",
       "languageLabel": "Idioma",
-      "themeLabel": "Tema"
+      "themeLabel": "Tema",
+      "tutorialLabel": "Tutorial interactivo",
+      "replayTutorial": "Ver tutorial de nuevo"
     },
     "reset": {
       "eyebrow": "Zona de seguridad",
@@ -206,6 +244,7 @@
       "badge": "Herramientas locales",
       "eyebrow": "Privacidad práctica",
       "title": "Protege archivos, mensajes e imágenes sin salir del navegador.",
+      "titleNative": "Protege archivos, mensajes e imágenes directamente en tu dispositivo.",
       "description": "Usa herramientas locales para cifrar, compartir y ocultar contenido sensible con más control y menos exposición.",
       "filesCta": "Empezar con archivos",
       "toolsCta": "Ver herramientas",
@@ -784,7 +823,9 @@
       },
       "progress": {
         "title": "Procesamiento local",
-        "aria": "Progreso del procesamiento"
+        "aria": "Progreso del procesamiento",
+        "keepOpenWeb": "Mantén esta pestaña abierta hasta que finalice.",
+        "keepOpenNative": "Mantén la aplicación abierta hasta que finalice."
       },
       "results": {
         "title": "Resultados",

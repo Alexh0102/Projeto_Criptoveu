@@ -1,0 +1,209 @@
+/* Custom CriptoVéu theme for driver.js spotlight tutorial */
+
+.driver-overlay {
+  background: rgba(3, 7, 13, 0.78) !important;
+}
+
+.driver-active-element {
+  border-radius: 18px !important;
+}
+
+.driver-popover.criptoveu-tour-popover {
+  background: linear-gradient(180deg, rgba(12, 21, 33, 0.98), rgba(7, 12, 20, 0.98));
+  color: #f5f7fb;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.14),
+    0 24px 64px rgba(0, 0, 0, 0.6);
+  max-width: min(360px, calc(100vw - 24px));
+  width: min(360px, calc(100vw - 24px));
+  box-sizing: border-box;
+  font-family: 'Bahnschrift', 'Aptos', 'Segoe UI', sans-serif;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f8fafc;
+  padding-right: 26px;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-description {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-progress-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #67e8f9;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-close-btn {
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-close-btn:hover,
+.driver-popover.criptoveu-tour-popover .driver-popover-close-btn:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-navigation-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.driver-popover.criptoveu-tour-popover button.driver-popover-prev-btn,
+.driver-popover.criptoveu-tour-popover button.driver-popover-next-btn {
+  border-radius: 9999px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-shadow: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.driver-popover.criptoveu-tour-popover button.driver-popover-prev-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.driver-popover.criptoveu-tour-popover button.driver-popover-prev-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.driver-popover.criptoveu-tour-popover button.driver-popover-next-btn {
+  background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  border: 1px solid rgba(103, 232, 249, 0.38);
+  color: #04131c;
+}
+
+.driver-popover.criptoveu-tour-popover button.driver-popover-next-btn:hover {
+  filter: brightness(1.06);
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #0c1521;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #0c1521;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #0c1521;
+}
+
+.driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #0c1521;
+}
+
+/* Light theme support */
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover {
+  background: linear-gradient(180deg, rgba(249, 251, 252, 0.98), rgba(238, 244, 248, 0.98));
+  color: #0f2236;
+  border-color: rgba(15, 118, 110, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 20px 48px rgba(15, 34, 54, 0.22);
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-title {
+  color: #0f2236;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-description {
+  color: #334e68;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-progress-text {
+  color: #0f766e;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-close-btn {
+  color: #486581;
+  background: rgba(15, 34, 54, 0.06);
+  border-color: rgba(15, 34, 54, 0.12);
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-footer {
+  border-top-color: rgba(15, 34, 54, 0.1);
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover button.driver-popover-prev-btn {
+  background: rgba(15, 34, 54, 0.06);
+  border-color: rgba(15, 34, 54, 0.16);
+  color: #16324d;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover button.driver-popover-next-btn {
+  background: linear-gradient(135deg, #0f766e 0%, #12314d 100%);
+  border-color: rgba(15, 118, 110, 0.35);
+  color: #f8fafc;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #f3f7fa;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #f3f7fa;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #f3f7fa;
+}
+
+html[data-theme='light'] .driver-popover.criptoveu-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #f3f7fa;
+}
+
+@media (max-width: 480px) {
+  .driver-popover.criptoveu-tour-popover {
+    padding: 15px 16px;
+    border-radius: 18px;
+  }
+
+  .driver-popover.criptoveu-tour-popover .driver-popover-title {
+    font-size: 0.95rem;
+  }
+
+  .driver-popover.criptoveu-tour-popover .driver-popover-description {
+    font-size: 0.84rem;
+  }
+}

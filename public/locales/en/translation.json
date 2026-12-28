@@ -12,11 +12,47 @@
     "preview": "Preview",
     "expand": "Expand",
     "close": "Close",
+    "cancel": "Cancel",
+    "advancedOptions": "Advanced options",
     "file": "File",
     "copied": "Copied",
     "localBadge": "100% local",
     "showPassword": "Show password",
     "hidePassword": "Hide password"
+  },
+  "tutorial": {
+    "offer": {
+      "badge": "Guided tour",
+      "title": "First time on CriptoVéu?",
+      "description": "Would you like a quick 4-step tour to see how local Zero-Knowledge encryption works?",
+      "start": "Start tutorial",
+      "skip": "Skip"
+    },
+    "controls": {
+      "next": "Next",
+      "prev": "Back",
+      "done": "Done"
+    },
+    "steps": {
+      "localEncryption": {
+        "title": "1. 100% Local Encryption",
+        "descriptionWeb": "Your files, messages, and images are protected directly in your browser — nothing is ever sent to external servers.",
+        "descriptionNative": "Your files, messages, and images are protected directly on your device — nothing is ever sent to external servers."
+      },
+      "passwordRule": {
+        "title": "2. Zero-Knowledge Password Rule",
+        "description": "Only your password can unlock your data. If lost, there is no recovery — keep it stored safely."
+      },
+      "toolsNav": {
+        "title": "3. Tools & Beta Navigation",
+        "description": "Quickly switch between encrypted files, secret QR codes, protected links, steganography, and encrypted notes (VéuNotes)."
+      },
+      "activeProcessing": {
+        "title": "4. Active Processing Tip",
+        "descriptionWeb": "For large files, keep this browser tab open until processing finishes. You can replay this tour anytime in Settings.",
+        "descriptionNative": "For large files, keep the app open until processing finishes. You can replay this tour anytime in Settings."
+      }
+    }
   },
   "passwordSecurity": {
     "strength": {
@@ -165,7 +201,9 @@
       "eyebrow": "System preferences",
       "title": "Language and appearance",
       "languageLabel": "Language",
-      "themeLabel": "Theme"
+      "themeLabel": "Theme",
+      "tutorialLabel": "Interactive tutorial",
+      "replayTutorial": "Replay tutorial"
     },
     "reset": {
       "eyebrow": "Security zone",
@@ -206,6 +244,7 @@
       "badge": "Local tools",
       "eyebrow": "Practical privacy",
       "title": "Protect files, messages, and images without leaving the browser.",
+      "titleNative": "Protect files, messages, and images right on your device.",
       "description": "Use local tools to encrypt, share, and hide sensitive content with more control and less exposure.",
       "filesCta": "Start with files",
       "toolsCta": "View tools",
@@ -784,7 +823,9 @@
       },
       "progress": {
         "title": "Local processing",
-        "aria": "Processing progress"
+        "aria": "Processing progress",
+        "keepOpenWeb": "Keep this browser tab open until processing finishes.",
+        "keepOpenNative": "Keep the app open until processing finishes."
       },
       "results": {
         "title": "Results",

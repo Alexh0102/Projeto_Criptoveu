@@ -26,6 +26,7 @@ import {
 import { Capacitor } from '@capacitor/core'
 import { usePremium } from '../context/premium'
 import { isNativeApp } from '../lib/platform'
+import { acquireKeepAwake } from '../lib/keep-awake'
 import {
   consumeFreeUsage,
   getFreeUsageStatus,
@@ -235,6 +236,7 @@ export default function SteganographyPanel({ compact = false }: Props) {
     setIsEmbedding(true)
     setSecretImageBlob(null)
     updateSecretImagePreview(null)
+    const releaseKeepAwake = await acquireKeepAwake()
 
     try {
       const serialized = await encryptSecretTextPayload(
@@ -262,6 +264,7 @@ export default function SteganographyPanel({ compact = false }: Props) {
       })
     } finally {
       setIsEmbedding(false)
+      await releaseKeepAwake()
     }
   }
 
@@ -284,6 +287,7 @@ export default function SteganographyPanel({ compact = false }: Props) {
 
     setIsRevealing(true)
     setRevealedText('')
+    const releaseKeepAwake = await acquireKeepAwake()
 
     try {
       const extractedPayload = await extractMessageFromImage(revealImage)
@@ -306,6 +310,7 @@ export default function SteganographyPanel({ compact = false }: Props) {
       })
     } finally {
       setIsRevealing(false)
+      await releaseKeepAwake()
     }
   }
 
